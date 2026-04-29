@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun City - Play Games</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+        <div class="header-left">
+            <h1>Fun City</h1>
+        </div>
+        <div class="header-right">
+        <div class="profile-trigger" onclick="toggleDropdown()">
+            <span>👤</span> <span id="trigger-text">Account</span>
+        </div>
+            <div class="dropdown-content" id="dropdown"></div>
+        </div>
+    </header>
+  <div class="container">
+    <nav class="sidebar">
+      <ul>
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="games.html" class="active">🎮 Play Games</a></li>
+        <li><a href="leaderboard.html">🏆 Leaderboard</a></li>
+        <li><a href="instructions.html">📖 How to Play</a></li>
+        <li><a href="about.html">ℹ️ About Us</a></li>
+        <li><a href="privacy.html">ℹ️ Privacy Policy</a></li>
+      </ul>
+    </nav>
+    <main class="content">
+      <div class="page-header">
+        <h2>Choose Your Game</h2>
+        <p>Select any of our three classic mini-games to start having fun. Play as a guest or login to keep your history!</p>
+      </div>
+      <div class="games-grid">
+        <div class="game-card">
+          <h3>🪨 Rock Paper Scissors</h3>
+          <p>A classic hand game where you battle against the computer's AI. Test your prediction skills and try to win the most rounds!</p>
+          <a href="rps.html" class="play-btn">Play Now</a>
+        </div>
+        <div class="game-card">
+          <h3>🧠 Memory Match</h3>
+          <p>Train your brain with this classic card-flipping game. Find the matching pairs of emojis in the shortest amount of moves.</p>
+          <a href="memory.html" class="play-btn">Play Now</a>
+        </div>
+        <div class="game-card">
+          <h3>🔢 Guess the Number</h3>
+          <p>The computer has chosen a secret number between 1 and 100. Can you figure it out with the fewest attempts possible?</p>
+          <a href="guessnumber.html" class="play-btn">Play Now</a>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer><p>All Rights Reserved © 2026 Fun City</p></footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

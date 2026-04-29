@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun City - Memory</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 500px; margin: 20px auto; }
+    .card { height: 100px; background: #1a1a2e; border: 2px solid #00ffcc; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 40px; transition: 0.3s; }
+    .card.flipped { background: #00ffcc; color: #000; }
+    .info-bar { text-align: center; margin-bottom: 20px; font-size: 20px; }
+  </style>
+</head>
+<body>
+  <header><div class="header-left"><h1>Fun City</h1></div><div class="header-right"><div class="profile-trigger" onclick="toggleDropdown()"><span>👤</span><span id="trigger-text">Account</span></div><div id="dropdown" class="dropdown-content"></div></div></header>
+  <div class="container">
+    <nav class="sidebar"><ul><li><a href="index.html">🏠 Home</a></li><li><a href="games.html" class="active">🎮 Play Games</a></li><li><a href="leaderboard.html">🏆 Leaderboard</a></li><li><a href="instructions.html">📖 How to Play</a></li><li><a href="about.html">ℹ️ About Us</a></li></ul></nav>
+    <main class="content">
+      <div class="page-header"><h2>Memory Match</h2><p>Find all pairs with minimal moves!</p></div>
+      <div class="info-bar">Moves: <span id="moves">0</span> | Time: <span id="timer">0</span>s</div>
+      <div class="grid" id="game-grid"></div>
+      <div style="text-align:center;"><button class="play-btn" onclick="initMemory()">Restart Game</button></div>
+    </main>
+  </div>
+  <script src="js/script.js"></script>
+  <script>
+    const emojis = ['🎮','🎮','🚀','🚀','💎','💎','👾','👾','⭐','⭐','🔥','🔥','🍀','🍀','🍎','🍎'];
+    let flipped = [], moves = 0, matched = 0;
+    function initMemory() {
+      const grid = document.getElementById('game-grid');
+      grid.innerHTML = ''; moves = 0; matched = 0; flipped = [];
+      document.getElementById('moves').textContent = 0;
+      const shuffled = emojis.sort(() => 0.5 - Math.random());
+      shuffled.forEach((emoji, i) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.dataset.val = emoji;
+        card.onclick = () => flip(card);
+        grid.appendChild(card);
+      });
+    }
+    function flip(card) {
+      if(flipped.length < 2 && !card.classList.contains('flipped')) {
+        card.classList.add('flipped'); card.textContent = card.dataset.val;
+        flipped.push(card);
+        if(flipped.length === 2) {
+          moves++; document.getElementById('moves').textContent = moves;
+          if(flipped[0].dataset.val === flipped[1].dataset.val) {
+            matched += 2; flipped = [];
+            if(matched === emojis.length) {
+                let score = Math.max(10, 100 - moves);
+                saveScore('memory', score);
+                alert(`Game Over! Score: ${score}`);
+            }
+          } else {
+            setTimeout(() => { flipped.forEach(c => {c.classList.remove('flipped'); c.textContent=''}); flipped = []; }, 800);
+          }
+        }
+      }
+    }
+    initMemory();
+  </script>
+</body>
+</html>

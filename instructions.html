@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun City - How to Play</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>Fun City</h1>
+        </div>
+        <div class="header-right">
+        <div class="profile-trigger" onclick="toggleDropdown()">
+            <span>👤</span> <span id="trigger-text">Account</span>
+        </div>
+            <div class="dropdown-content" id="dropdown"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="games.html">🎮 Play Games</a></li>
+                <li><a href="leaderboard.html">🏆 Leaderboard</a></li>
+                <li><a href="instructions.html" class="active">📖 How to Play</a></li>
+                <li><a href="about.html">ℹ️ About Us</a></li>
+                <li><a href="privacy.html">ℹ️ Privacy Policy</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <div class="page-header">
+                <h2 class="neon-text">Instructions</h2>
+                <p style="font-size: 1.2rem; color: #00ffcc;">Learn the mechanics and master the games</p>
+            </div>
+
+            <div class="info-card">
+                <h3>🪨 Rock Paper Scissors</h3>
+                <p>Choose your move: Rock, Paper, or Scissors. The rules follow the classic cycle: Rock beats Scissors, Scissors beat Paper, and Paper beats Rock. Every victory against the computer increases your score for the round.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>🧠 Memory Match</h3>
+                <p>Test your visual memory by flipping pairs of cards to find matching icons. The game ends once all pairs are revealed. To achieve a top score, complete the grid with the fewest number of moves and in the shortest time possible.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>🔢 Guess the Number</h3>
+                <p>Try to identify the secret number between 1 and 100. For each attempt, the system will tell you if your guess is "Too High" or "Too Low." Use logical deduction to find the number quickly—fewer attempts result in a higher score.</p>
+            </div>
+        </main>
+    </div>
+
+    <footer><p>All Rights Reserved © 2026 Fun City</p></footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun City - Login / Signup</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-container {
+      max-width: 480px;
+      margin: 40px auto;
+      perspective: 1000px;
+    }
+    
+    .auth-card {
+      background: #16213e;
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 255, 204, 0.2);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 30px rgba(0, 255, 204, 0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .auth-header .icon-circle {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #00ffcc, #00b3ff);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 30px;
+      box-shadow: 0 0 25px rgba(0, 255, 204, 0.3);
+    }
+
+    .auth-header h2 {
+      color: #fff;
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+
+    .auth-header p {
+      color: #888;
+      font-size: 14px;
+    }
+
+    .tab-system {
+      display: flex;
+      margin-bottom: 30px;
+      background: #0f0f1e;
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 14px;
+      background: transparent;
+      border: none;
+      color: #777;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .tab-btn.active {
+      background: #00ffcc;
+      color: #000;
+      box-shadow: 0 4px 15px rgba(0, 255, 204, 0.3);
+    }
+
+    .tab-btn:hover:not(.active) {
+      color: #aaa;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .input-group label {
+      display: block;
+      color: #aaa;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper .input-icon {
+      position: absolute;
+      left: 15px;
+      font-size: 18px;
+      color: #555;
+      z-index: 1;
+      transition: color 0.3s;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 14px 15px 14px 45px;
+      border-radius: 10px;
+      border: 2px solid #333;
+      background: #0f0f1e;
+      color: #fff;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .input-wrapper input:focus {
+      border-color: #00ffcc;
+      outline: none;
+      box-shadow: 0 0 15px rgba(0, 255, 204, 0.15);
+    }
+
+    .input-wrapper input:focus ~ .input-icon,
+    .input-wrapper input:focus + .input-icon {
+      color: #00ffcc;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 15px;
+      background: none;
+      border: none;
+      color: #555;
+      cursor: pointer;
+      font-size: 16px;
+      transition: color 0.3s;
+      z-index: 1;
+    }
+
+    .password-toggle:hover {
+      color: #00ffcc;
+    }
+
+    .password-requirements {
+      margin-top: 8px;
+      padding: 12px 15px;
+      background: rgba(15, 15, 30, 0.8);
+      border-radius: 8px;
+      border: 1px solid #333;
+      display: none;
+    }
+
+    .password-requirements.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .req-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 12px;
+      color: #888;
+      transition: color 0.3s;
+    }
+
+    .req-item .req-icon {
+      font-size: 14px;
+      width: 16px;
+      text-align: center;
+    }
+
+    .req-item.valid {
+      color: #00ffcc;
+    }
+
+    .req-item.valid .req-icon {
+      color: #00ffcc;
+    }
+
+    .password-strength {
+      margin-top: 8px;
+      height: 4px;
+      background: #333;
+      border-radius: 2px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .password-strength.show {
+      display: block;
+    }
+
+    .strength-bar {
+      height: 100%;
+      border-radius: 2px;
+      transition: all 0.4s ease;
+      width: 0%;
+    }
+
+    .strength-bar.weak { background: #ff4444; width: 25%; }
+    .strength-bar.fair { background: #ffaa00; width: 50%; }
+    .strength-bar.good { background: #ffdd00; width: 75%; }
+    .strength-bar.strong { background: #00ffcc; width: 100%; }
+
+    .strength-text {
+      font-size: 11px;
+      margin-top: 4px;
+      color: #888;
+    }
+
+    .confirm-match {
+      font-size: 12px;
+      margin-top: 5px;
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .confirm-match.match { color: #00ffcc; display: flex; }
+    .confirm-match.no-match { color: #ff4444; display: flex; }
+
+    .auth-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #00ffcc, #00ccaa);
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 255, 204, 0.3);
+    }
+
+    .auth-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: grayscale(50%);
+    }
+
+    .auth-btn .btn-loader {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #000;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      margin: 25px 0;
+      color: #555;
+      font-size: 12px;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #333;
+    }
+
+    .auth-divider span {
+      padding: 0 15px;
+    }
+
+    .social-login {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .social-btn {
+      flex: 1;
+      padding: 12px;
+      background: #0f0f1e;
+      border: 1px solid #333;
+      border-radius: 10px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .social-btn:hover {
+      border-color: #00ffcc;
+      background: rgba(0, 255, 204, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .social-btn.google { color: #4285f4; }
+    .social-btn.facebook { color: #1877f2; }
+    .social-btn.guest { color: #aaa; }
+
+    .terms-text {
+      text-align: center;
+      font-size: 11px;
+      color: #666;
+      margin-top: 20px;
+    }
+
+    .terms-text a {
+      color: #00ffcc;
+      text-decoration: none;
+    }
+
+    .terms-text a:hover {
+      text-decoration: underline;
+    }
+
+    .error-message {
+      background: rgba(255, 68, 68, 0.1);
+      border: 1px solid rgba(255, 68, 68, 0.3);
+      color: #ff6666;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 20px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .error-message.show {
+      display: flex;
+      animation: shake 0.5s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+        <div class="header-left">
+            <h1>Fun City</h1>
+        </div>
+        <div class="header-right">
+        <div class="profile-trigger" onclick="toggleDropdown()">
+            <span>👤</span> <span id="trigger-text">Account</span>
+        </div>
+            <div class="dropdown-content" id="dropdown"></div>
+        </div>
+    </header>
+  
+  <div class="container">
+    <nav class="sidebar">
+      <ul>
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="games.html">🎮 Play Games</a></li>
+        <li><a href="leaderboard.html">🏆 Leaderboard</a></li>
+        <li><a href="instructions.html">📖 How to Play</a></li>
+        <li><a href="about.html">ℹ️ About Us</a></li>
+        <li><a href="privacy.html">ℹ️ Privacy Policy</a></li>
+      </ul>
+    </nav>
+    
+    <main class="content">
+      <div class="auth-container">
+        <div class="auth-card">
+          <div class="auth-header">
+            <div class="icon-circle">🎮</div>
+            <h2 id="auth-title">Welcome Back</h2>
+            <p id="auth-subtitle">Sign in to continue your journey</p>
+          </div>
+
+          <div class="error-message" id="error-msg">
+            <span>⚠️</span>
+            <span id="error-text"></span>
+          </div>
+
+          <div class="tab-system">
+            <button class="tab-btn active" id="l-tab" onclick="showTab(0)">🔑 Sign In</button>
+            <button class="tab-btn" id="s-tab" onclick="showTab(1)">📝 Create Account</button>
+          </div>
+          
+          <!-- Login Form -->
+          <div id="login-form">
+            <div class="input-group">
+              <label>Username</label>
+              <div class="input-wrapper">
+                <span class="input-icon">👤</span>
+                <input type="text" id="login-username" placeholder="Enter your username" autocomplete="username">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password">
+                <button class="password-toggle" onclick="togglePassword('login-password', this)">👁️</button>
+              </div>
+            </div>
+
+            <button class="auth-btn" onclick="performLogin()">
+              <span class="btn-text">Sign In</span>
+              <span class="btn-loader"></span>
+            </button>
+          </div>
+
+          <!-- Signup Form -->
+          <div id="signup-form" style="display:none;">
+            <div class="input-group">
+              <label>Choose a Username</label>
+              <div class="input-wrapper">
+                <span class="input-icon">👤</span>
+                <input type="text" id="signup-username" placeholder="Pick a unique username" autocomplete="off" oninput="validateSignupForm()">
+              </div>
+              <div class="confirm-match" id="username-status">
+                <span class="status-icon"></span>
+                <span class="status-text"></span>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Create Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="signup-password" placeholder="Create a strong password" autocomplete="new-password" oninput="checkPasswordStrength(); validateSignupForm();">
+                <button class="password-toggle" onclick="togglePassword('signup-password', this)">👁️</button>
+              </div>
+              
+              <div class="password-requirements" id="password-reqs">
+                <div class="req-item" id="req-length">
+                  <span class="req-icon">⚪</span>
+                  <span>At least 8 characters</span>
+                </div>
+                <div class="req-item" id="req-uppercase">
+                  <span class="req-icon">⚪</span>
+                  <span>At least one uppercase letter</span>
+                </div>
+                <div class="req-item" id="req-lowercase">
+                  <span class="req-icon">⚪</span>
+                  <span>At least one lowercase letter</span>
+                </div>
+                <div class="req-item" id="req-number">
+                  <span class="req-icon">⚪</span>
+                  <span>At least one number</span>
+                </div>
+                <div class="req-item" id="req-special">
+                  <span class="req-icon">⚪</span>
+                  <span>At least one special character (!@#$%^&*)</span>
+                </div>
+              </div>
+
+              <div class="password-strength" id="strength-bar-container">
+                <div class="strength-bar" id="strength-bar"></div>
+              </div>
+              <div class="strength-text" id="strength-text"></div>
+            </div>
+
+            <div class="input-group">
+              <label>Confirm Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">✅</span>
+                <input type="password" id="signup-confirm" placeholder="Re-enter your password" autocomplete="new-password" oninput="validateSignupForm()">
+              </div>
+              <div class="confirm-match" id="confirm-status">
+                <span class="status-icon"></span>
+                <span class="status-text"></span>
+              </div>
+            </div>
+
+            <button class="auth-btn" id="signup-btn" onclick="performSignup()" disabled>
+              <span class="btn-text">Create Account</span>
+              <span class="btn-loader"></span>
+            </button>
+
+            <p class="terms-text">
+              By creating an account, you agree to our <a href="privacy.html">Privacy Policy</a> and <a href="privacy.html#terms">Terms of Service</a>
+            </p>
+          </div>
+
+          <div class="auth-divider">
+            <span>or continue with</span>
+          </div>
+
+          <div class="social-login">
+            <a href="https://www.google.com" target="_blank" class="social-btn google" title="Continue with Google">🔵 Google</a>
+            <a href="https://www.facebook.com" target="_blank" class="social-btn facebook" title="Continue with Facebook">📘 Facebook</a>
+            <a href="#" onclick="loginAsGuest()" class="social-btn guest" title="Continue as Guest">👻 Guest</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  
+  <footer><p>All Rights Reserved © 2026 Fun City | Developed by Nyan Lin Htet</p></footer>
+  
+  <script src="js/script.js"></script>
+  <script>
+    function showTab(idx) {
+      document.getElementById('login-form').style.display = idx === 0 ? 'block' : 'none';
+      document.getElementById('signup-form').style.display = idx === 1 ? 'block' : 'none';
+      document.getElementById('l-tab').classList.toggle('active', idx === 0);
+      document.getElementById('s-tab').classList.toggle('active', idx === 1);
+      
+      // Update header
+      document.getElementById('auth-title').textContent = idx === 0 ? 'Welcome Back' : 'Join Fun City';
+      document.getElementById('auth-subtitle').textContent = idx === 0 ? 'Sign in to continue your journey' : 'Create your account and start playing';
+      
+      // Clear error
+      hideError();
+      
+      // Show/hide password requirements for signup
+      const reqs = document.getElementById('password-reqs');
+      const strengthBar = document.getElementById('strength-bar-container');
+      if (idx === 1) {
+        reqs.classList.add('show');
+        strengthBar.classList.add('show');
+      } else {
+        reqs.classList.remove('show');
+        strengthBar.classList.remove('show');
+      }
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    function checkPasswordStrength() {
+      const password = document.getElementById('signup-password').value;
+      const reqs = document.getElementById('password-reqs');
+      const strengthBar = document.getElementById('strength-bar');
+      const strengthText = document.getElementById('strength-text');
+      
+      reqs.classList.add('show');
+      document.getElementById('strength-bar-container').classList.add('show');
+      
+      // Check requirements
+      const checks = {
+        length: password.length >= 8,
+        uppercase: /[A-Z]/.test(password),
+        lowercase: /[a-z]/.test(password),
+        number: /[0-9]/.test(password),
+        special: /[!@#$%^&*(),.?":{}|<>]/.test(password)
+      };
+      
+      // Update requirement icons
+      Object.keys(checks).forEach(key => {
+        const element = document.getElementById(`req-${key}`);
+        const icon = element.querySelector('.req-icon');
+        if (checks[key]) {
+          element.classList.add('valid');
+          icon.textContent = '✅';
+        } else if (password.length > 0) {
+          element.classList.remove('valid');
+          icon.textContent = '❌';
+        } else {
+          element.classList.remove('valid');
+          icon.textContent = '⚪';
+        }
+      });
+      
+      // Calculate strength
+      const passedChecks = Object.values(checks).filter(Boolean).length;
+      strengthBar.className = 'strength-bar';
+      
+      if (password.length === 0) {
+        strengthBar.style.width = '0%';
+        strengthText.textContent = '';
+      } else if (passedChecks <= 2) {
+        strengthBar.classList.add('weak');
+        strengthText.textContent = 'Weak - Keep going!';
+      } else if (passedChecks === 3) {
+        strengthBar.classList.add('fair');
+        strengthText.textContent = 'Fair - Getting better';
+      } else if (passedChecks === 4) {
+        strengthBar.classList.add('good');
+        strengthText.textContent = 'Good - Almost there!';
+      } else if (passedChecks === 5) {
+        strengthBar.classList.add('strong');
+        strengthText.textContent = 'Strong - Excellent! 💪';
+      }
+    }
+
+    function validateSignupForm() {
+      const username = document.getElementById('signup-username').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const confirm = document.getElementById('signup-confirm').value;
+      const signupBtn = document.getElementById('signup-btn');
+      
+      // Check username
+      const usernameStatus = document.getElementById('username-status');
+      if (username.length > 0) {
+        if (username.length < 3) {
+          usernameStatus.className = 'confirm-match no-match';
+          usernameStatus.querySelector('.status-icon').textContent = '❌';
+          usernameStatus.querySelector('.status-text').textContent = 'Username must be at least 3 characters';
+        } else if (username.length > 20) {
+          usernameStatus.className = 'confirm-match no-match';
+          usernameStatus.querySelector('.status-icon').textContent = '❌';
+          usernameStatus.querySelector('.status-text').textContent = 'Username must be under 20 characters';
+        } else if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+          usernameStatus.className = 'confirm-match no-match';
+          usernameStatus.querySelector('.status-icon').textContent = '❌';
+          usernameStatus.querySelector('.status-text').textContent = 'Only letters, numbers, and underscores allowed';
+        } else {
+          // Check if username exists
+          let users = JSON.parse(localStorage.getItem('users')) || [];
+          if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+            usernameStatus.className = 'confirm-match no-match';
+            usernameStatus.querySelector('.status-icon').textContent = '❌';
+            usernameStatus.querySelector('.status-text').textContent = 'Username already taken';
+          } else {
+            usernameStatus.className = 'confirm-match match';
+            usernameStatus.querySelector('.status-icon').textContent = '✅';
+            usernameStatus.querySelector('.status-text').textContent = 'Username available!';
+          }
+        }
+      } else {
+        usernameStatus.className = 'confirm-match';
+      }
+      
+      // Check confirm password
+      const confirmStatus = document.getElementById('confirm-status');
+      if (confirm.length > 0) {
+        if (password === confirm) {
+          confirmStatus.className = 'confirm-match match';
+          confirmStatus.querySelector('.status-icon').textContent = '✅';
+          confirmStatus.querySelector('.status-text').textContent = 'Passwords match';
+        } else {
+          confirmStatus.className = 'confirm-match no-match';
+          confirmStatus.querySelector('.status-icon').textContent = '❌';
+          confirmStatus.querySelector('.status-text').textContent = 'Passwords do not match';
+        }
+      } else {
+        confirmStatus.className = 'confirm-match';
+      }
+      
+      // Enable/disable button
+      const isUsernameValid = username.length >= 3 && 
+                              username.length <= 20 && 
+                              /^[a-zA-Z0-9_]+$/.test(username);
+      const isPasswordValid = password.length >= 8 &&
+                              /[A-Z]/.test(password) &&
+                              /[a-z]/.test(password) &&
+                              /[0-9]/.test(password) &&
+                              /[!@#$%^&*(),.?":{}|<>]/.test(password);
+      const isConfirmValid = password === confirm && confirm.length > 0;
+      
+      signupBtn.disabled = !(isUsernameValid && isPasswordValid && isConfirmValid);
+    }
+
+    function showError(message) {
+      const errorMsg = document.getElementById('error-msg');
+      document.getElementById('error-text').textContent = message;
+      errorMsg.classList.add('show');
+    }
+
+    function hideError() {
+      document.getElementById('error-msg').classList.remove('show');
+    }
+
+    function performSignup() {
+      hideError();
+      const u = document.getElementById('signup-username').value.trim();
+      const p = document.getElementById('signup-password').value;
+      const c = document.getElementById('signup-confirm').value;
+      const btn = document.getElementById('signup-btn');
+      
+      if (!u || !p || !c) {
+        showError('All fields are required!');
+        return;
+      }
+      
+      if (p !== c) {
+        showError('Passwords do not match!');
+        return;
+      }
+      
+      if (!/^[a-zA-Z0-9_]+$/.test(u)) {
+        showError('Username can only contain letters, numbers, and underscores!');
+        return;
+      }
+      
+      // Show loading state
+      const btnText = btn.querySelector('.btn-text');
+      const btnLoader = btn.querySelector('.btn-loader');
+      btnText.style.display = 'none';
+      btnLoader.style.display = 'block';
+      btn.disabled = true;
+      
+      // Simulate processing
+      setTimeout(() => {
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        
+        if (users.some(user => user.username.toLowerCase() === u.toLowerCase())) {
+          showError('Username already exists! Please choose another.');
+          btnText.style.display = 'block';
+          btnLoader.style.display = 'none';
+          btn.disabled = false;
+          return;
+        }
+        
+        users.push({ 
+          username: u, 
+          password: p, 
+          scores: { rps: 0, memory: 0, guess: 0 }, 
+          history: [],
+          joinedDate: new Date().toISOString()
+        });
+        
+        localStorage.setItem('users', JSON.stringify(users));
+        
+        // Show success animation
+        btn.innerHTML = '<span style="font-size: 24px;">✅</span>';
+        setTimeout(() => {
+          alert('🎉 Account Created Successfully!\n\nWelcome to Fun City, ' + u + '!');
+          showTab(0);
+          // Pre-fill login
+          document.getElementById('login-username').value = u;
+          // Reset button
+          btn.innerHTML = '<span class="btn-text">Create Account</span><span class="btn-loader"></span>';
+          btnText.style.display = 'block';
+          btnLoader.style.display = 'none';
+        }, 500);
+      }, 800);
+    }
+
+    function performLogin() {
+      hideError();
+      const u = document.getElementById('login-username').value.trim();
+      const p = document.getElementById('login-password').value;
+      
+      if (!u || !p) {
+        showError('Please enter both username and password!');
+        return;
+      }
+      
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+      const user = users.find(user => user.username.toLowerCase() === u.toLowerCase() && user.password === p);
+      
+      if (user) {
+        localStorage.setItem('currentUser', user.username);
+        window.location.href = 'index.html';
+      } else {
+        showError('Invalid username or password! Please try again.');
+        // Shake effect
+        document.getElementById('login-password').value = '';
+        document.getElementById('login-password').focus();
+      }
+    }
+
+    function loginAsGuest() {
+      localStorage.removeItem('currentUser');
+      window.location.href = 'index.html';
+    }
+
+    // Check for tab parameter
+    document.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('tab') === '1') {
+        showTab(1);
+        localStorage.removeItem('tab');
+      }
+    });
+  </script>
+</body>
+</html>

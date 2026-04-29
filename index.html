@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun City - Welcome</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>Fun City</h1>
+        </div>
+        <div class="header-right">
+        <div class="profile-trigger" onclick="toggleDropdown()">
+            <span>👤</span> <span id="trigger-text">Account</span>
+        </div>
+            <div class="dropdown-content" id="dropdown"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="index.html" class="active">🏠 Home</a></li>
+                <li><a href="games.html">🎮 Play Games</a></li>
+                <li><a href="leaderboard.html">🏆 Leaderboard</a></li>
+                <li><a href="instructions.html">📖 How to Play</a></li>
+                <li><a href="about.html">ℹ️ About Us</a></li>
+                <li><a href="privacy.html">ℹ️ Privacy Policy</a></li>
+            </ul>
+        </nav>
+
+        <main class="content home-content">
+            <div class="hero-section">
+                <h2 class="neon-text">Welcome to Fun City!</h2>
+                <p class="hero-subtitle">
+                    Enjoy 3 super fun games. Login to save your scores and dominate the leaderboard!
+                </p>
+                
+                <div class="feature-cards">
+                    <div class="f-card">🎮 <span>3 Mini Games</span></div>
+                    <div class="f-card">🏆 <span>Leaderboards</span></div>
+                    <div class="f-card">💾 <span>Save Scores</span></div>
+                </div>
+
+                <button onclick="window.location.href='games.html'" class="pulse-btn">
+                    Get Started 🚀
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <footer><p>All Rights Reserved © 2026 Fun City</p></footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun City - About Us</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>Fun City</h1>
+        </div>
+        <div class="header-right">
+        <div class="profile-trigger" onclick="toggleDropdown()">
+            <span>👤</span> <span id="trigger-text">Account</span>
+        </div>
+            <div class="dropdown-content" id="dropdown"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="games.html">🎮 Play Games</a></li>
+                <li><a href="leaderboard.html">🏆 Leaderboard</a></li>
+                <li><a href="instructions.html">📖 How to Play</a></li>
+                <li><a href="about.html" class="active">ℹ️ About Us</a></li>
+                <li><a href="privacy.html">ℹ️ Privacy Policy</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <div class="page-header">
+                <h2 class="neon-text">About Us</h2>
+            </div>
+
+            <div class="info-card" style="border-left-color: #00ffcc;">
+                <h3>The Fun City Mission</h3>
+                <p>Fun City was founded with a simple goal: to provide high-quality, lightweight gaming entertainment that is accessible to everyone. We believe that gaming should be intuitive and fast, which is why our platform is built using standard web technologies (HTML, CSS, and JavaScript) to ensure optimal performance without the clutter of external frameworks.</p>
+            </div>
+
+            <div class="info-card" style="border-left-color: #00ffcc;">
+                <h3>Platform Features</h3>
+                <p>Our platform current hosts three distinct mini-games designed to challenge your reflexes, memory, and logic. We utilize browser local storage to empower our users, allowing you to save your personal high scores and track your historical performance. Our global leaderboard system creates a competitive environment where players can showcase their skills and aim for the top ranking.</p>
+            </div>
+
+            <div class="info-card" style="border-left-color: #00ffcc;">
+                <p>We are dedicated to maintaining a clean, modern, and user-friendly experience. Thank you for choosing Fun City as your digital playground.</p>
+            </div>
+        </main>
+    </div>
+
+    <footer><p>All Rights Reserved © 2026 Fun City</p></footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

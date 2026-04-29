@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun City - RPS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .game-area { text-align: center; background: #16213e; padding: 40px; border-radius: 20px; margin-top: 20px; }
+    .choices { display: flex; justify-content: center; gap: 20px; margin: 30px 0; }
+    .btn-choice { font-size: 50px; padding: 20px; background: #1a1a2e; border: 3px solid #00ffcc; border-radius: 15px; cursor: pointer; transition: 0.3s; }
+    .btn-choice:hover { transform: scale(1.1); background: #00ffcc; }
+    .score-board { display: flex; justify-content: center; gap: 50px; font-size: 24px; margin-bottom: 20px; }
+    .status-text { font-size: 20px; color: #aaa; min-height: 30px; }
+  </style>
+</head>
+<body>
+  <header><div class="header-left"><h1>Fun City</h1></div><div class="header-right"><div class="profile-trigger" onclick="toggleDropdown()"><span>👤</span><span id="trigger-text">Account</span></div><div id="dropdown" class="dropdown-content"></div></div></header>
+  <div class="container">
+    <nav class="sidebar"><ul><li><a href="index.html">🏠 Home</a></li><li><a href="games.html" class="active">🎮 Play Games</a></li><li><a href="leaderboard.html">🏆 Leaderboard</a></li><li><a href="instructions.html">📖 How to Play</a></li><li><a href="about.html">ℹ️ About Us</a></li></ul></nav>
+    <main class="content">
+      <div class="page-header"><h2>Rock Paper Scissors</h2><p>Win rounds to increase your score!</p></div>
+      <div class="game-area">
+        <div class="score-board">
+          <div>Player: <span id="p-score" style="color:#00ffcc">0</span></div>
+          <div>CPU: <span id="c-score" style="color:#ff00cc">0</span></div>
+        </div>
+        <div class="status-text" id="status">Make your move!</div>
+        <div class="choices">
+          <button class="btn-choice" onclick="playRPS('rock')">🪨</button>
+          <button class="btn-choice" onclick="playRPS('paper')">📄</button>
+          <button class="btn-choice" onclick="playRPS('scissors')">✂️</button>
+        </div>
+        <button class="play-btn" onclick="resetRPS()">Reset Game</button>
+      </div>
+    </main>
+  </div>
+  <script src="js/script.js"></script>
+  <script>
+    let pScore = 0, cScore = 0;
+    function playRPS(pChoice) {
+      const choices = ['rock', 'paper', 'scissors'];
+      const cChoice = choices[Math.floor(Math.random() * 3)];
+      let result = "";
+      
+      if(pChoice === cChoice) result = "It's a Tie!";
+      else if((pChoice==='rock' && cChoice==='scissors') || (pChoice==='paper' && cChoice==='rock') || (pChoice==='scissors' && cChoice==='paper')) {
+        result = "You Win! 🎉"; pScore++; saveScore('rps', pScore);
+      } else {
+        result = "CPU Wins! 🤖"; cScore++;
+      }
+      document.getElementById('status').textContent = `You chose ${pChoice}, CPU chose ${cChoice}. ${result}`;
+      document.getElementById('p-score').textContent = pScore;
+      document.getElementById('c-score').textContent = cScore;
+    }
+    function resetRPS() { pScore=0; cScore=0; document.getElementById('p-score').textContent=0; document.getElementById('c-score').textContent=0; document.getElementById('status').textContent="Game Reset."; }
+  </script>
+</body>
+</html>

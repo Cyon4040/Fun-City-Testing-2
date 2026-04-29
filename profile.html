@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun City - My Profile</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+        <div class="header-left">
+            <h1>Fun City</h1>
+        </div>
+        <div class="header-right">
+        <div class="profile-trigger" onclick="toggleDropdown()">
+            <span>👤</span> <span id="trigger-text">Account</span>
+        </div>
+            <div class="dropdown-content" id="dropdown"></div>
+        </div>
+    </header>
+  <div class="container">
+    <nav class="sidebar">
+      <ul>
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="games.html">🎮 Play Games</a></li>
+        <li><a href="leaderboard.html">🏆 Leaderboard</a></li>
+        <li><a href="instructions.html">📖 How to Play</a></li>
+        <li><a href="about.html">ℹ️ About Us</a></li>
+        <li><a href="privacy.html">ℹ️ Privacy Policy</a></li>
+      </ul>
+    </nav>
+    <main class="content">
+      <div class="page-header">
+        <h2 id="welcome-msg">👤 My Profile</h2>
+        <p>View your gaming statistics and recent activity history.</p>
+      </div>
+
+      <div class="games-grid" style="margin-bottom: 40px;">
+        <div class="game-card"><h3>RPS Best</h3><h2 id="best-rps" style="color:#00ffcc">0</h2></div>
+        <div class="game-card"><h3>Memory Best</h3><h2 id="best-memory" style="color:#00ffcc">0</h2></div>
+        <div class="game-card"><h3>Guess Best</h3><h2 id="best-guess" style="color:#00ffcc">0</h2></div>
+      </div>
+
+      <div class="table-container">
+        <h3 style="padding: 20px; color:#ff00cc;">Recent Game History</h3>
+        <table id="history-table">
+          <thead>
+            <tr><th>Date</th><th>Game Name</th><th>Score Obtained</th></tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const username = localStorage.getItem("currentUser");
+      if (!username) {
+        window.location.href = 'login.html';
+        return;
+      }
+      document.getElementById('welcome-msg').textContent = `👤 Welcome, ${username}!`;
+      
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      const user = users.find(u => u.username === username);
+      
+      if (user) {
+        document.getElementById('best-rps').textContent = user.scores.rps || 0;
+        document.getElementById('best-memory').textContent = user.scores.memory || 0;
+        document.getElementById('best-guess').textContent = user.scores.guess || 0;
+
+        const historyBody = document.getElementById('history-body');
+        if(user.history.length === 0) {
+          historyBody.innerHTML = "<tr><td colspan='3'>No games played yet!</td></tr>";
+        } else {
+          user.history.reverse().forEach(h => {
+            historyBody.innerHTML += `<tr><td>${h.date}</td><td>${h.game.toUpperCase()}</td><td>${h.score}</td></tr>`;
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>

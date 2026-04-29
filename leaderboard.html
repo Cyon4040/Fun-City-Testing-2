@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun City - Leaderboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+        <div class="header-left">
+            <h1>Fun City</h1>
+        </div>
+        <div class="header-right">
+        <div class="profile-trigger" onclick="toggleDropdown()">
+            <span>👤</span> <span id="trigger-text">Account</span>
+        </div>
+            <div class="dropdown-content" id="dropdown"></div>
+        </div>
+    </header>
+  <div class="container">
+    <nav class="sidebar">
+      <ul>
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="games.html">🎮 Play Games</a></li>
+        <li><a href="leaderboard.html" class="active">🏆 Leaderboard</a></li>
+        <li><a href="instructions.html">📖 How to Play</a></li>
+        <li><a href="about.html">ℹ️ About Us</a></li>
+        <li><a href="privacy.html">ℹ️ Privacy Policy</a></li>
+      </ul>
+    </nav>
+    <main class="content">
+      <div class="page-header">
+        <h2>🏆 Top Players Leaderboard</h2>
+        <p>Compete with others and secure your spot at the top based on your total scores!</p>
+      </div>
+      <div id="leaderboard-content" class="table-container"></div>
+    </main>
+  </div>
+  <footer><p>All Rights Reserved © 2026 Fun City</p></footer>
+  <script src="js/script.js"></script>
+  <script>
+    function showLeaderboard() {
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+      
+      if(users.length === 0) {
+          document.getElementById('leaderboard-content').innerHTML = "<p style='text-align:center; color:#aaa;'>No players yet. Be the first to play and rank up!</p>";
+          return;
+      }
+
+      let html = '<table><thead><tr><th>Rank</th><th>Player</th><th>Best RPS</th><th>Best Memory</th><th>Best Guess</th><th>Total Score</th></tr></thead><tbody>';
+      
+      // Calculate Total Score for Sorting
+      users.forEach(u => {
+          u.total = (u.scores.rps || 0) + (u.scores.memory || 0) + (u.scores.guess || 0);
+      });
+
+      // Sort by Highest Total Score
+      users.sort((a,b) => b.total - a.total);
+      
+      users.forEach((u, index) => {
+        let rankIcon = (index === 0) ? '🥇' : (index === 1) ? '🥈' : (index === 2) ? '🥉' : `${index + 1}`;
+        html += `<tr>
+                    <td>${rankIcon}</td>
+                    <td><strong>${u.username}</strong></td>
+                    <td>${u.scores.rps || 0}</td>
+                    <td>${u.scores.memory || 0}</td>
+                    <td>${u.scores.guess || 0}</td>
+                    <td style="color:#00ffcc; font-weight:bold;">${u.total}</td>
+                 </tr>`;
+      });
+      html += '</tbody></table>';
+      document.getElementById('leaderboard-content').innerHTML = html;
+    }
+    
+    // Call function on page load
+    document.addEventListener('DOMContentLoaded', showLeaderboard);
+  </script>
+</body>
+</html>

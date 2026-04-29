@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun City - Guess the Number</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>Fun City</h1>
+        </div>
+        <div class="header-right">
+        <div class="profile-trigger" onclick="toggleDropdown()">
+            <span>👤</span> <span id="trigger-text">Account</span>
+        </div>
+            <div class="dropdown-content" id="dropdown"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="games.html" class="active">🎮 Play Games</a></li>
+                <li><a href="leaderboard.html">🏆 Leaderboard</a></li>
+                <li><a href="instructions.html">📖 How to Play</a></li>
+                <li><a href="about.html">ℹ️ About Us</a></li>
+                <li><a href="privacy.html">ℹ️ Privacy Policy</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <div class="page-header">
+                <h2>🔢 Guess the Number</h2>
+                <p>I'm thinking of a number between 1 and 100. Can you find it?</p>
+            </div>
+
+            <div class="guess-container">
+                <input type="number" id="guessInput" class="guess-input" min="1" max="100" placeholder="??">
+                
+                <button class="action-btn" onclick="makeGuess()">Check Guess</button>
+                
+                <div id="feedback" style="font-size: 24px; font-weight: bold; min-height: 40px; margin-bottom: 20px;"></div>
+
+                <div style="font-size: 18px; color: #aaa; margin-bottom: 10px;">
+                    Attempts: <b id="attempts" style="color: #ff00cc; font-size: 22px;">0</b>
+                </div>
+
+                <button onclick="resetGuess()" style="background: none; border: none; color: #555; text-decoration: underline; cursor: pointer; margin-top: 20px;">
+                    Start New Game
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <footer><p>All Rights Reserved © 2026 Fun City | Developed by Nyan Lin Htet</p></footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        let secretNumber = Math.floor(Math.random() * 100) + 1;
+        let attempts = 0;
+
+        function makeGuess() {
+            const input = document.getElementById('guessInput');
+            const guess = parseInt(input.value);
+            const feedback = document.getElementById('feedback');
+            
+            if (isNaN(guess) || guess < 1 || guess > 100) {
+                alert("Please enter a number between 1 and 100.");
+                return;
+            }
+
+            attempts++;
+            document.getElementById('attempts').textContent = attempts;
+
+            if (guess === secretNumber) {
+                const finalScore = Math.max(10, 100 - (attempts * 5));
+                feedback.innerHTML = `🎉 Correct!<br><span style="font-size:18px;">Score: ${finalScore}</span>`;
+                feedback.style.color = '#00ffcc';
+                saveScore('guess', finalScore);
+                input.disabled = true;
+            } else if (guess < secretNumber) {
+                feedback.textContent = "Too Low! ↑";
+                feedback.style.color = '#ff00cc';
+            } else {
+                feedback.textContent = "Too High! ↓";
+                feedback.style.color = '#ff00cc';
+            }
+            
+            input.value = '';
+            input.focus();
+        }
+
+        function resetGuess() {
+            secretNumber = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+            document.getElementById('attempts').textContent = '0';
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = '';
+            const input = document.getElementById('guessInput');
+            input.disabled = false;
+            input.value = '';
+            input.focus();
+        }
+    </script>
+</body>
+</html>
